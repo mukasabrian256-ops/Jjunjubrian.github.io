@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jjunju Brian — Social Worker • Writer • Creative</title>
+  <meta name="description" content="Official website of Jjunju Brian — social worker, writer, and creative. Explore projects, music, books, and get in touch." />
+  <meta name="theme-color" content="#0e1116" />
+  <meta property="og:title" content="Jjunju Brian — Social Worker • Writer • Creative" />
+  <meta property="og:description" content="Stories, songs, and social impact. Explore projects and contact Jjunju Brian." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/og-image.jpg" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%230e1116'/><text x='50' y='60' font-size='54' text-anchor='middle' fill='%23ffffff' font-family='Arial, sans-serif'>JB</text></svg>">
+  <style>
+    :root{
+      --bg:#0b0f14; --card:#0f141b; --muted:#a8b3cf; --text:#e7ecf6; --brand:#6f8cff; --brand-2:#12c2e9; --accent:#99f6e4;
+      --ring: 0 8px 40px rgba(18,194,233,.12);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif;background:radial-gradient(1200px 800px at 10% -10%,rgba(111,140,255,.15),transparent 60%),radial-gradient(1200px 800px at 110% 10%,rgba(18,194,233,.12),transparent 60%),var(--bg);color:var(--text);scroll-behavior:smooth}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{max-width:1100px;margin-inline:auto;padding:24px}
+    header{position:sticky;top:0;backdrop-filter:saturate(140%) blur(8px);background:rgba(11,15,20,.6);border-bottom:1px solid rgba(255,255,255,.06);z-index:50}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.2px}
+    .brand .logo{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:grid;place-items:center;box-shadow:var(--ring)}
+    .brand .logo span{font-weight:800}
+    .links{display:flex;gap:18px;flex-wrap:wrap}
+    .links a{opacity:.9}
+    .links a:hover{opacity:1}
+    .cta{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--brand-2),var(--brand));padding:10px 14px;border-radius:14px;font-weight:600;box-shadow:var(--ring)}
+    .menu{display:none}
+
+    .hero{padding:72px 0 40px}
+    .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center}
+    .badge{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border:1px solid rgba(255,255,255,.12);border-radius:999px;color:var(--muted);background:rgba(255,255,255,.04)}
+    .title{font-size:clamp(32px,6vw,56px);line-height:1.04;margin:18px 0 12px}
+    .subtitle{color:var(--muted);font-size:clamp(14px,2.2vw,18px)}
+    .hero-cta{margin-top:20px;display:flex;gap:12px;flex-wrap:wrap}
+    .button{padding:12px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);backdrop-filter:blur(4px)}
+    .button:hover{border-color:rgba(255,255,255,.24)}
+
+    .card{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.08);border-radius:18px;box-shadow:var(--ring)}
+    .section{padding:56px 0}
+    .section h2{font-size:clamp(24px,3.5vw,34px);margin:0 0 16px}
+    .section p.lead{color:var(--muted);max-width:70ch}
+
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+    .col-4{grid-column:span 4}
+    .col-6{grid-column:span 6}
+    .col-8{grid-column:span 8}
+    .col-12{grid-column:span 12}
+
+    .project{padding:18px}
+    .project h3{margin:8px 0 6px}
+    .project .tag{display:inline-block;padding:6px 10px;border:1px solid rgba(255,255,255,.12);border-radius:999px;color:var(--muted);font-size:12px}
+
+    .about{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+    .about .blurb{padding:22px}
+    .about ul{margin:10px 0 0 20px;line-height:1.8}
+
+    .contact{padding:20px}
+    form{display:grid;gap:12px}
+    input,textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.02);color:var(--text)}
+    textarea{min-height:120px}
+    label{font-size:14px;color:var(--muted)}
+    .actions{display:flex;gap:10px;flex-wrap:wrap}
+
+    footer{border-top:1px solid rgba(255,255,255,.08);padding:28px 0;color:var(--muted);font-size:14px}
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero-grid{grid-template-columns:1fr}
+      .about{grid-template-columns:1fr}
+      .menu{display:inline-flex}
+      .links{display:none}
+      .links.open{display:flex;flex-direction:column;gap:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);padding:10px;border-radius:12px;position:absolute;right:16px;top:56px}
+    }
+  </style>
+</head>
+<body>
+  <!-- Header / Nav -->
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="Jjunju Brian home">
+        <div class="logo" aria-hidden="true"><span>JB</span></div>
+        <span>Jjunju Brian</span>
+      </a>
+      <nav>
+        <button class="menu button" aria-label="Toggle menu" onclick="document.querySelector('.links').classList.toggle('open')">☰</button>
+        <div class="links">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#writing">Writing</a>
+          <a href="#contact">Contact</a>
+          <a class="cta" href="#contact">Work with me →</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main id="home" class="hero">
+    <div class="container hero-grid">
+      <section>
+        <span class="badge">Social Worker • Writer • Creative</span>
+        <h1 class="title">Stories, songs, and social impact —
+          <span style="background:linear-gradient(135deg,var(--brand-2),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent">by Jjunju Brian</span>
+        </h1>
+        <p class="subtitle">I help communities thrive and turn lived experience into words that move — from the novel <em>Love Lost &amp; Not Found</em> to songs like <em>Echoes of Her</em>. Explore my work and let's build something meaningful together.</p>
+        <div class="hero-cta">
+          <a class="cta" href="#projects">See Projects</a>
+          <a class="button" href="#contact">Hire Me</a>
+        </div>
+      </section>
+      <aside class="card" style="padding:18px;">
+        <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=1200&auto=format&fit=crop" alt="Abstract teal and blue gradient art" style="border-radius:14px"/>
+        <div style="display:flex;gap:12px;margin-top:12px;flex-wrap:wrap">
+          <a class="button" href="https://wa.me/256777317767" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="button" href="tel:0777317767">Call</a>
+          <a class="button" href="mailto:hello@jjunjubrian.com">Email</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- About -->
+  <section id="about" class="section">
+    <div class="container about">
+      <div class="card blurb">
+        <h2>About</h2>
+        <p class="lead">I'm a Ugandan social worker focused on child protection and community resilience. I also write long-form fiction and lyrics — blending empathy, field insight, and rhythm.</p>
+        <ul>
+          <li>Social Impact: child insecurity projects, community workshops, and practical toolkits.</li>
+          <li>Writing: <em>Love Lost &amp; Not Found</em> (novel in progress) and the collection <em>Echoes of Her</em>.</li>
+          <li>Music: Luganda adaptations and original love ballads.</li>
+        </ul>
+      </div>
+      <div class="card blurb">
+        <h2>Services</h2>
+        <ul>
+          <li>Program design & training for NGOs and schools.</li>
+          <li>Ghostwriting: memoir, songs, speeches.</li>
+          <li>Editing & storytelling coaching.</li>
+        </ul>
+        <div class="actions" style="margin-top:10px">
+          <a class="cta" href="#contact">Start a project</a>
+          <a class="button" href="#writing">Read samples</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="section">
+    <div class="container">
+      <h2>Featured Projects</h2>
+      <p class="lead">A few highlights across community work and creative writing.</p>
+
+      <div class="grid" style="margin-top:18px">
+        <article class="card project col-6 col-12-sm">
+          <span class="tag">Community • 2025</span>
+          <h3>Child Insecurity Initiative</h3>
+          <p>Designing activities, visual toolkits, and workshops to protect at-risk children and empower caregivers.</p>
+          <a class="button" href="#contact">Invite me to speak</a>
+        </article>
+
+        <article class="card project col-6 col-12-sm">
+          <span class="tag">Novel</span>
+          <h3>Love Lost &amp; Not Found</h3>
+          <p>A chaptered novel about tenderness, distance, and the stubborn hope of return. Currently drafting chapters 1–20.</p>
+          <a class="button" href="#writing">Read an excerpt</a>
+        </article>
+
+        <article class="card project col-4 col-12-sm">
+          <span class="tag">Music</span>
+          <h3>Echoes of Her</h3>
+          <p>Cover art + lyrics for a love-ballad series. Includes Luganda adaptations.</p>
+          <a class="button" href="#writing">See lyrics</a>
+        </article>
+
+        <article class="card project col-4 col-12-sm">
+          <span class="tag">Design</span>
+          <h3>Book Covers</h3>
+          <p>Clean, modern covers for <em>Echoes of Angie</em> and more. Minimalist type, bold color.</p>
+          <a class="button" href="#writing">View gallery</a>
+        </article>
+
+        <article class="card project col-4 col-12-sm">
+          <span class="tag">Songs</span>
+          <h3>Goodbye to Angie</h3>
+          <p>A heartfelt farewell piece with melody and vocal keys — a letter set to music.</p>
+          <a class="button" href="#writing">Read & listen</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Writing Samples -->
+  <section id="writing" class="section">
+    <div class="container">
+      <h2>Writing & Lyrics</h2>
+      <div class="grid" style="margin-top:12px">
+        <article class="card project col-8 col-12-sm">
+          <h3>Excerpt — <em>Love Lost &amp; Not Found</em></h3>
+          <p>“The first shadow arrived quietly — a missed call, a delayed reply, the way the city seemed to swallow our plans whole. I told myself distance was a season. But seasons return; you did not.”</p>
+        </article>
+        <article class="card project col-4 col-12-sm">
+          <h3>Song — “Echoes of Her”</h3>
+          <p>Key: A Major • Voice: Tenor/Alto
+          <br/>Chorus: “In the hallway of our yesterdays, your footsteps still know mine…”</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="section">
+    <div class="container">
+      <h2>Contact</h2>
+      <p class="lead">Ready to collaborate? Send a message — I reply within 24–48 hours.</p>
+      <div class="grid" style="margin-top:12px">
+        <div class="card contact col-6 col-12-sm">
+          <form action="https://formspree.io/f/your-id" method="POST">
+            <label for="name">Your name</label>
+            <input id="name" name="name" placeholder="Your full name" required>
+
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" required>
+
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Tell me about your project…" required></textarea>
+
+            <div class="actions">
+              <button class="cta" type="submit">Send message</button>
+              <a class="button" href="mailto:hello@jjunjubrian.com">Or email directly</a>
+            </div>
+          </form>
+        </div>
+        <div class="card contact col-6 col-12-sm" style="display:flex;flex-direction:column;gap:12px">
+          <div>
+            <h3>Direct</h3>
+            <p>Phone: <a href="tel:0777317767">0777317767</a><br/>
+            WhatsApp: <a href="https://wa.me/256777317767" target="_blank" rel="noopener">+256 777 317767</a><br/>
+            Email: <a href="mailto:hello@jjunjubrian.com">hello@jjunjubrian.com</a></p>
+          </div>
+          <div>
+            <h3>Social</h3>
+            <p>
+              <a class="button" href="#" aria-label="Twitter">Twitter/X</a>
+              <a class="button" href="#" aria-label="Instagram">Instagram</a>
+              <a class="button" href="#" aria-label="Facebook">Facebook</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+      <span>© <span id="year"></span> Jjunju Brian. All rights reserved.</span>
+      <span>Built with ❤ — Kampala, Uganda</span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
